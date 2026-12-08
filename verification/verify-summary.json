@@ -1,28 +1,28 @@
 {
-  "site": "http://127.0.0.1:45901",
+  "site": "http://127.0.0.1:38641",
   "scenarios": {
     "public": {
-      "navToResultMs": 156,
+      "navToResultMs": 157,
       "queryResult": "Blue flask · East/West service",
-      "compressedScriptBytes": 704,
-      "compressedScriptKiB": 0.69,
-      "decodedScriptBytes": 947,
+      "compressedScriptBytes": 778,
+      "compressedScriptKiB": 0.76,
+      "decodedScriptBytes": 1104,
       "scripts": [
         {
-          "name": "http://127.0.0.1:45901/public.js",
-          "encodedBodySize": 704,
-          "decodedBodySize": 947,
-          "startTime": 20.1
+          "name": "http://127.0.0.1:38641/public.js",
+          "encodedBodySize": 778,
+          "decodedBodySize": 1104,
+          "startTime": 17.5
         }
       ],
       "nav1Requests": [
-        "http://127.0.0.1:45901/",
-        "http://127.0.0.1:45901/public.js"
+        "http://127.0.0.1:38641/",
+        "http://127.0.0.1:38641/public.js"
       ],
       "nav2GateText": "此页面需要柜台身份",
       "nav2Requests": [
-        "http://127.0.0.1:45901/clerk.html",
-        "http://127.0.0.1:45901/clerk.js"
+        "http://127.0.0.1:38641/clerk.html",
+        "http://127.0.0.1:38641/clerk.js"
       ]
     },
     "clerkTransferOnly": {
@@ -30,27 +30,27 @@
       "afterPlan": "LF-014 · East",
       "verifyText": "LF-014 实际归属：East拟移交 East → West（未确认接收，不计入实际归属）",
       "afterRecv": "LF-014 · West",
-      "cumulativeCompressedScriptBytes": 7797,
-      "cumulativeCompressedScriptKiB": 7.61,
-      "cumulativeDecodedScriptBytes": 133636,
+      "cumulativeCompressedScriptBytes": 7874,
+      "cumulativeCompressedScriptKiB": 7.69,
+      "cumulativeDecodedScriptBytes": 133831,
       "scripts": [
         {
-          "name": "http://127.0.0.1:45901/clerk.js",
-          "encodedBodySize": 1266,
-          "decodedBodySize": 2919,
-          "startTime": 15
+          "name": "http://127.0.0.1:38641/clerk.js",
+          "encodedBodySize": 1335,
+          "decodedBodySize": 3064,
+          "startTime": 10.6
         },
         {
-          "name": "http://127.0.0.1:45901/staff-core.js",
-          "encodedBodySize": 944,
-          "decodedBodySize": 1899,
-          "startTime": 30.4
+          "name": "http://127.0.0.1:38641/staff-core.js",
+          "encodedBodySize": 952,
+          "decodedBodySize": 1949,
+          "startTime": 22
         },
         {
-          "name": "http://127.0.0.1:45901/handover.js",
+          "name": "http://127.0.0.1:38641/handover.js",
           "encodedBodySize": 5587,
           "decodedBodySize": 128818,
-          "startTime": 283.5
+          "startTime": 281.6
         }
       ],
       "requestOrder": [
@@ -65,8 +65,8 @@
       "afterPlan": "LF-014 · East",
       "verifyText": "LF-014 实际归属：East拟移交 East → West（未确认接收，不计入实际归属）",
       "afterRecv": "LF-014 · West",
-      "historyClickToGuidanceMs": 286,
-      "historyClickToGuidanceMsInPage": 234.3,
+      "historyClickToGuidanceMs": 285,
+      "historyClickToGuidanceMsInPage": 234.2,
       "historyEvents": [
         "LF-014 · East · West · 拟移交",
         "LF-014 · East · West · 已确认接收"
@@ -99,8 +99,8 @@
     "publicDirectClerk": {
       "gateText": "此页面需要柜台身份",
       "requests": [
-        "http://127.0.0.1:45901/clerk.html",
-        "http://127.0.0.1:45901/clerk.js"
+        "http://127.0.0.1:38641/clerk.html",
+        "http://127.0.0.1:38641/clerk.js"
       ]
     }
   },
@@ -113,7 +113,7 @@
     {
       "name": "公众段脚本压缩字节 ≤ 28 KiB",
       "ok": true,
-      "detail": "704B = 0.69 KiB（解码 947B）"
+      "detail": "778B = 0.76 KiB（解码 1104B）"
     },
     {
       "name": "公众段无柜台资产请求",

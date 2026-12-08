@@ -3,4 +3,6 @@ services:
     build: .
     ports:
       - "8000:8000"
-    # 公众公告 http://localhost:8000/ ，柜台 http://localhost:8000/clerk.html
+    # 公众公告   http://localhost:8000/
+    # 寄递查看   http://localhost:8000/tracking.html （LF-014 / LF-027，本地虚构承运样本）
+    # 柜台交接   http://localhost:8000/clerk.html

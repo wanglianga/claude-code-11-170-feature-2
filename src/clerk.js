@@ -13,7 +13,7 @@ if (user !== 'clerk') {
 
 function drawDesk(app, core) {
   const ID = 'LF-014';
-  app.innerHTML = '<h1>柜台交接</h1><output></output>'
+  app.innerHTML = '<h1>柜台交接</h1><p><a href="/tracking.html">寄递查看（失主侧寄递交还页）</a></p><output></output>'
     + '<button id=verify>核实际原站</button><button id=go>移交到 West</button>'
     + '<button id=recv>确认接收</button><button id=hist>打开保管历史</button><article></article>';
   const out = app.querySelector('output');

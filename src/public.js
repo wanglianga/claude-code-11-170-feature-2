@@ -3,11 +3,12 @@
 // 公众会话的脚本加载只限本文件。实际存放地点、认领证据、工作人员指引一律不进入本入口。
 const DIRECTORY = {
   'LF-014': { label: 'Blue flask', consult: 'East/West service' },
+  'LF-027': { label: 'Green notebook', consult: 'South station service' },
 };
 
 export function publicNotice(app) {
   app.innerHTML = '<h1>多站失物公告</h1><form><label>失物编号 <input value=LF-014></label>'
-    + '<button>查询</button></form><output>等待查询</output><p><a href="/clerk.html">柜台入口</a></p>';
+    + '<button>查询</button></form><output>等待查询</output><p><a href="/tracking.html">寄递查看（寄递交还）</a> · <a href="/clerk.html">柜台入口</a></p>';
   app.querySelector('form').onsubmit = (e) => {
     e.preventDefault();
     const hit = DIRECTORY[app.querySelector('input').value.trim()];

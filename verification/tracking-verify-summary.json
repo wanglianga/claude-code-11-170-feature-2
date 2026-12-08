@@ -1,0 +1,502 @@
+{
+  "question": "170-2 寄递轨迹",
+  "ranAt": "2026-12-08T17:41:14.308Z",
+  "environment": {
+    "node": "v22.14.0",
+    "playwright": "1.65.1",
+    "chromium": "159.0.8154.6",
+    "python": "/opt/python-3.12/bin/python3"
+  },
+  "site": "http://127.0.0.1:45015",
+  "budgetKiB": 24,
+  "budgetBytes": 24576,
+  "profiles": {
+    "summaryOnly": {
+      "profile": "只看摘要（冷开导航到 LF-014 当前节点稳定）",
+      "url": "http://127.0.0.1:45015/tracking.html",
+      "nodeStableMs": 129,
+      "liveText": "LF-014 · 西站运输",
+      "statusText": "运输中，等待本人签收",
+      "carrierRequestOrder": [
+        "/LF-014.json"
+      ],
+      "allRequestOrder": [
+        "/tracking.html",
+        "/tracking.js",
+        "/parcels.json",
+        "/LF-014.json"
+      ],
+      "carrier": {
+        "requests": [
+          {
+            "path": "/LF-014.json",
+            "encodedBodySize": 53,
+            "decodedBodySize": 32,
+            "transferSize": 353,
+            "startTime": 86,
+            "responseEnd": 94.5
+          }
+        ],
+        "order": [
+          "/LF-014.json"
+        ],
+        "encodedBytes": 53,
+        "decodedBytes": 32,
+        "encodedKiB": 0.052,
+        "decodedKiB": 0.031
+      },
+      "gate": {
+        "budgetBytes": 24576,
+        "encodedOk": true,
+        "decodedOk": true
+      }
+    },
+    "oneSegment": {
+      "profile": "只展开一段（LF-014 揽件）",
+      "detailText": "LF-014 · 北站揽件 · 7199",
+      "card": {
+        "point": "北站揽件",
+        "tail": "7199",
+        "track": "LF-014"
+      },
+      "carrierRequestOrder": [
+        "/LF-014.json",
+        "/LF-014-0.json"
+      ],
+      "allRequestOrder": [
+        "/tracking.html",
+        "/tracking.js",
+        "/parcels.json",
+        "/LF-014.json",
+        "/LF-014-0.json"
+      ],
+      "carrier": {
+        "requests": [
+          {
+            "path": "/LF-014.json",
+            "encodedBodySize": 53,
+            "decodedBodySize": 32,
+            "transferSize": 353,
+            "startTime": 67.2,
+            "responseEnd": 80.1
+          },
+          {
+            "path": "/LF-014-0.json",
+            "encodedBodySize": 16270,
+            "decodedBodySize": 42127,
+            "transferSize": 16570,
+            "startTime": 195.6,
+            "responseEnd": 603.9
+          }
+        ],
+        "order": [
+          "/LF-014.json",
+          "/LF-014-0.json"
+        ],
+        "encodedBytes": 16323,
+        "decodedBytes": 42159,
+        "encodedKiB": 15.94,
+        "decodedKiB": 41.171
+      }
+    },
+    "twoSegments": {
+      "profile": "连续展开两段（LF-027 揽件 + 运输）",
+      "url": "http://127.0.0.1:45015/tracking.html?parcel=LF-027",
+      "summaryLiveText": "LF-027 · 东站运输",
+      "pickupDetail": "LF-027 · 南站揽件 · 7199",
+      "transportDetail": "LF-027 · 东站运输 · 7199",
+      "cards": [
+        {
+          "track": "LF-027",
+          "part": "0",
+          "point": "南站揽件",
+          "tail": "7199"
+        },
+        {
+          "track": "LF-027",
+          "part": "1",
+          "point": "东站运输",
+          "tail": "7199"
+        }
+      ],
+      "statusText": "运输中，等待本人签收",
+      "carrierRequestOrder": [
+        "/LF-027.json",
+        "/LF-027-0.json",
+        "/LF-027-1.json"
+      ],
+      "allRequestOrder": [
+        "/tracking.html",
+        "/tracking.js",
+        "/parcels.json",
+        "/LF-027.json",
+        "/LF-027-0.json",
+        "/LF-027-1.json"
+      ],
+      "carrier": {
+        "requests": [
+          {
+            "path": "/LF-027.json",
+            "encodedBodySize": 53,
+            "decodedBodySize": 32,
+            "transferSize": 353,
+            "startTime": 57.6,
+            "responseEnd": 67.2
+          },
+          {
+            "path": "/LF-027-0.json",
+            "encodedBodySize": 16270,
+            "decodedBodySize": 42127,
+            "transferSize": 16570,
+            "startTime": 129.3,
+            "responseEnd": 197.5
+          },
+          {
+            "path": "/LF-027-1.json",
+            "encodedBodySize": 16271,
+            "decodedBodySize": 42127,
+            "transferSize": 16571,
+            "startTime": 260.1,
+            "responseEnd": 336
+          }
+        ],
+        "order": [
+          "/LF-027.json",
+          "/LF-027-0.json",
+          "/LF-027-1.json"
+        ],
+        "encodedBytes": 32594,
+        "decodedBytes": 84286,
+        "encodedKiB": 31.83,
+        "decodedKiB": 82.311
+      }
+    }
+  },
+  "race": {
+    "scenario": "冷开 LF-014 读节点 → 打开 LF-014 揽件(400ms) → 未完成切 LF-027 → 旧响应回来节点仍东站运输 → 展开 LF-027 两段",
+    "nodeStableMs": 86,
+    "nodeStableCarrierOrder": [
+      "/LF-014.json"
+    ],
+    "nodeStableCarrierBytes": {
+      "encoded": 53,
+      "decoded": 32
+    },
+    "clickXToSwitchMs": 203,
+    "switchToLf027NodeMs": 47,
+    "staleResponse": {
+      "path": "/LF-014-0.json",
+      "status": 200,
+      "bodyBytes": 42127,
+      "returnedAtMsAfterClickX": 452
+    },
+    "liveRightAfterSwitch": "LF-027 · 东站运输",
+    "liveAfterStale": "LF-027 · 东站运输",
+    "detailAfterStale": "",
+    "cacheSnapshot": {
+      "summaries": [
+        {
+          "id": "LF-014",
+          "points": [
+            "北站揽件",
+            "西站运输"
+          ],
+          "bytes": 32
+        },
+        {
+          "id": "LF-027",
+          "points": [
+            "南站揽件",
+            "东站运输"
+          ],
+          "bytes": 32
+        }
+      ],
+      "segments": [
+        {
+          "key": "LF-014#0",
+          "point": "北站揽件",
+          "tail": 7199,
+          "bytes": 42127
+        }
+      ],
+      "expanded": [
+        {
+          "id": "LF-014",
+          "parts": [
+            0
+          ]
+        }
+      ]
+    },
+    "lf027PickupDetail": "LF-027 · 南站揽件 · 7199",
+    "lf027TransportDetail": "LF-027 · 东站运输 · 7199",
+    "finalStatus": "运输中，等待本人签收",
+    "receiptFactState": "pending",
+    "renderedCards": [
+      {
+        "track": "LF-027",
+        "part": "0",
+        "point": "南站揽件",
+        "tail": "7199"
+      },
+      {
+        "track": "LF-027",
+        "part": "1",
+        "point": "东站运输",
+        "tail": "7199"
+      }
+    ],
+    "carrierRequestOrder": [
+      "/LF-014.json",
+      "/LF-014-0.json",
+      "/LF-027.json",
+      "/LF-027-0.json",
+      "/LF-027-1.json"
+    ],
+    "allRequestOrder": [
+      "/tracking.html",
+      "/tracking.js",
+      "/parcels.json",
+      "/LF-014.json",
+      "/LF-014-0.json",
+      "/LF-027.json",
+      "/LF-027-0.json",
+      "/LF-027-1.json"
+    ],
+    "carrierTotals": {
+      "encodedBytes": 48917,
+      "decodedBytes": 126445,
+      "encodedKiB": 47.771,
+      "decodedKiB": 123.481
+    },
+    "carrierRequests": [
+      {
+        "path": "/LF-014.json",
+        "encodedBodySize": 53,
+        "decodedBodySize": 32,
+        "transferSize": 353,
+        "startTime": 67.9,
+        "responseEnd": 76.8
+      },
+      {
+        "path": "/LF-014-0.json",
+        "encodedBodySize": 16270,
+        "decodedBodySize": 42127,
+        "transferSize": 16570,
+        "startTime": 141,
+        "responseEnd": 550.8
+      },
+      {
+        "path": "/LF-027.json",
+        "encodedBodySize": 53,
+        "decodedBodySize": 32,
+        "transferSize": 353,
+        "startTime": 322.9,
+        "responseEnd": 332.9
+      },
+      {
+        "path": "/LF-027-0.json",
+        "encodedBodySize": 16270,
+        "decodedBodySize": 42127,
+        "transferSize": 16570,
+        "startTime": 889,
+        "responseEnd": 956.8
+      },
+      {
+        "path": "/LF-027-1.json",
+        "encodedBodySize": 16271,
+        "decodedBodySize": 42127,
+        "transferSize": 16571,
+        "startTime": 1024.8,
+        "responseEnd": 1108.1
+      }
+    ]
+  },
+  "publicIntegration": {
+    "entryHref": "/tracking.html",
+    "publicLf027": "Green notebook · South station service",
+    "trackLiveFromLink": "LF-014 · 西站运输",
+    "requests": [
+      "/",
+      "/public.js",
+      "/tracking.html",
+      "/tracking.js",
+      "/parcels.json",
+      "/LF-014.json"
+    ]
+  },
+  "assertions": [
+    {
+      "name": "冷开 LF-014 当前节点 = 西站运输",
+      "ok": true,
+      "detail": "LF-014 · 西站运输"
+    },
+    {
+      "name": "节点稳定后保持不变",
+      "ok": true,
+      "detail": "LF-014 · 西站运输"
+    },
+    {
+      "name": "状态始终为运输中等待本人签收",
+      "ok": true,
+      "detail": "运输中，等待本人签收"
+    },
+    {
+      "name": "绑定信息含已获准寄出的普通物",
+      "ok": true,
+      "detail": " 寄递号LF-014 绑定物件Blue flask · 蓝色烧瓶 · 普通物（LF-014） 寄出许可已获准寄出 · MAIL-APPROVE-LF-014 · 2026-12-01 承运账号LOCAL-CARRIER-ACCT-01 · 环回本地承运（虚构） 承运人取件（始发 北站）运输（当前节点见上方 #live）"
+    },
+    {
+      "name": "摘要段只请求 /LF-014.json",
+      "ok": true,
+      "detail": "/LF-014.json"
+    },
+    {
+      "name": "节点稳定前未请求任何原始轨迹分段",
+      "ok": true,
+      "detail": "/LF-014.json"
+    },
+    {
+      "name": "稳定后观察期无新增承运请求",
+      "ok": true,
+      "detail": "atStable=[/LF-014.json] after=[/LF-014.json]"
+    },
+    {
+      "name": "承运数据响应体(线上 gzip)总量 ≤ 24 KiB",
+      "ok": true,
+      "detail": "53 B = 0.052 KiB"
+    },
+    {
+      "name": "承运数据响应体(解码 JSON)总量 ≤ 24 KiB",
+      "ok": true,
+      "detail": "32 B = 0.031 KiB"
+    },
+    {
+      "name": "只展开一段：LF-014 揽件读 北站揽件 + 尾号 7199",
+      "ok": true,
+      "detail": "LF-014 · 北站揽件 · 7199"
+    },
+    {
+      "name": "揽件卡片节点/尾号来自实收轨迹",
+      "ok": true,
+      "detail": "{\"point\":\"北站揽件\",\"tail\":\"7199\",\"track\":\"LF-014\"}"
+    },
+    {
+      "name": "只展开一段的请求顺序 = 摘要 -> 揽件段",
+      "ok": true,
+      "detail": "/LF-014.json -> /LF-014-0.json"
+    },
+    {
+      "name": "只展开一段时未请求运输段 -1",
+      "ok": true,
+      "detail": "/LF-014.json -> /LF-014-0.json"
+    },
+    {
+      "name": "两段连续展开：LF-027 摘要当前节点 = 东站运输",
+      "ok": true,
+      "detail": "LF-027 · 东站运输"
+    },
+    {
+      "name": "LF-027 揽件读到 南站揽件 + 7199",
+      "ok": true,
+      "detail": "LF-027 · 南站揽件 · 7199"
+    },
+    {
+      "name": "LF-027 运输读到 东站运输 + 7199",
+      "ok": true,
+      "detail": "LF-027 · 东站运输 · 7199"
+    },
+    {
+      "name": "两张卡片均归属 LF-027 且尾号均为 7199",
+      "ok": true,
+      "detail": "[{\"track\":\"LF-027\",\"part\":\"0\",\"point\":\"南站揽件\",\"tail\":\"7199\"},{\"track\":\"LF-027\",\"part\":\"1\",\"point\":\"东站运输\",\"tail\":\"7199\"}]"
+    },
+    {
+      "name": "连续两段请求顺序 = LF-027 摘要 -> -0 揽件 -> -1 运输",
+      "ok": true,
+      "detail": "/LF-027.json -> /LF-027-0.json -> /LF-027-1.json"
+    },
+    {
+      "name": "两段展开后状态仍为等待本人签收",
+      "ok": true,
+      "detail": "运输中，等待本人签收"
+    },
+    {
+      "name": "切换时 LF-014 揽件请求确未完成（竞态窗口成立）",
+      "ok": true,
+      "detail": "click#x 到 switch 间隔 203ms；旧响应在点击后约 452ms 返回"
+    },
+    {
+      "name": "切到 LF-027 后当前节点立即为东站运输",
+      "ok": true,
+      "detail": "LF-027 · 东站运输"
+    },
+    {
+      "name": "旧 LF-014 响应回来后当前节点仍为东站运输（不被覆盖）",
+      "ok": true,
+      "detail": "LF-027 · 东站运输"
+    },
+    {
+      "name": "旧段响应未渲染进切换后的详情区",
+      "ok": true,
+      "detail": "\"\""
+    },
+    {
+      "name": "#live 数据归属 LF-027 / 东站运输",
+      "ok": true,
+      "detail": "{\"tracking\":\"LF-027\",\"node\":\"东站运输\"}"
+    },
+    {
+      "name": "页面活动寄递号与代数正确（active=LF-027, epoch=2）",
+      "ok": true,
+      "detail": "active=LF-027 epoch=2"
+    },
+    {
+      "name": "旧 LF-014 轨迹按号缓存且节点仍是北站揽件（未串用）",
+      "ok": true,
+      "detail": "[{\"key\":\"LF-014#0\",\"point\":\"北站揽件\",\"tail\":7199,\"bytes\":42127}]"
+    },
+    {
+      "name": "选择 LF-027 时请求的是 /LF-027.json 而非 LF-014（无跨号取数）",
+      "ok": true,
+      "detail": "/tracking.html -> /tracking.js -> /parcels.json -> /LF-014.json -> /LF-014-0.json -> /LF-027.json"
+    },
+    {
+      "name": "竞态后打开 LF-027 揽件读到 南站揽件 · 7199",
+      "ok": true,
+      "detail": "LF-027 · 南站揽件 · 7199"
+    },
+    {
+      "name": "竞态后打开 LF-027 运输读到 东站运输 · 7199",
+      "ok": true,
+      "detail": "LF-027 · 东站运输 · 7199"
+    },
+    {
+      "name": "最终渲染卡片全部属于 LF-027（两包轨迹不串用）",
+      "ok": true,
+      "detail": "[{\"track\":\"LF-027\",\"part\":\"0\",\"point\":\"南站揽件\",\"tail\":\"7199\"},{\"track\":\"LF-027\",\"part\":\"1\",\"point\":\"东站运输\",\"tail\":\"7199\"}]"
+    },
+    {
+      "name": "操作结束前状态仍为等待本人签收（本人收到未发生）",
+      "ok": true,
+      "detail": "status=运输中，等待本人签收 receiptFactState=pending"
+    },
+    {
+      "name": "失物公告页提供「寄递查看」入口",
+      "ok": true,
+      "detail": "/tracking.html"
+    },
+    {
+      "name": "已有失物公告可查询新增寄递号 LF-027",
+      "ok": true,
+      "detail": "Green notebook · South station service"
+    },
+    {
+      "name": "从公告「寄递查看」进入寄递交还页默认 LF-014 节点",
+      "ok": true,
+      "detail": "LF-014 · 西站运输"
+    }
+  ],
+  "allPassed": true
+}

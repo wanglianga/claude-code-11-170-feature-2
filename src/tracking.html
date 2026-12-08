@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>寄递交还 · 寄递查看</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font: 16px/1.55 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+         margin: 0; background: #f4f7fa; color: #182536; }
+  main { max-width: 880px; margin: 0 auto; padding: 28px 16px 48px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .sub { color: #51617a; margin: 0 0 16px; font-size: 14px; }
+  a { color: #173e73; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0; }
+  button { font: inherit; padding: 8px 16px; border: 1px solid #2f5d96; background: #fff; color: #173e73;
+           border-radius: 8px; cursor: pointer; }
+  button:hover { background: #eaf1fb; }
+  button.parcel-btn.active { background: #173e73; color: #fff; }
+  button.seg-btn { border-color: #5b7a45; color: #33501f; }
+  button.seg-btn:hover { background: #eef6e8; }
+  output#status { display: block; font-size: 18px; font-weight: 600; color: #9a5b00;
+                   background: #fff6e8; border: 1px solid #e3c08a; border-radius: 8px; padding: 10px 14px; margin: 12px 0; }
+  section, article, aside { background: #fff; border: 1px solid #a4b3c6; border-radius: 10px; padding: 14px 16px; margin: 12px 0; }
+  #live { font-size: 20px; font-weight: 700; color: #173e73; min-height: 1.6em; }
+  #live .node { color: #0b6b3a; }
+  .bind-row { display: flex; gap: 10px; padding: 3px 0; font-size: 15px; }
+  .bind-row .k { flex: 0 0 96px; color: #66758c; }
+  .bind-row b { color: #182536; }
+  .facts { list-style: none; margin: 10px 0 4px; padding: 0; display: grid; gap: 6px; }
+  .facts li { padding: 6px 10px; border-radius: 6px; font-size: 14px; border: 1px solid #d4dce8; background: #f7f9fc; }
+  .facts li[data-state="done"] { border-color: #9cc7a8; background: #eef8f0; color: #1f6b3a; }
+  .facts li[data-state="active"] { border-color: #e3c08a; background: #fff6e8; color: #9a5b00; font-weight: 600; }
+  .facts li[data-state="pending"] { border-style: dashed; color: #7a6a4f; }
+  .iso-note { font-size: 13px; color: #66758c; margin: 8px 0 0; }
+  #detail { font-size: 17px; font-weight: 600; color: #173e73; min-height: 1.5em; margin: 10px 0 4px; }
+  .seg-card h3 { margin: 0 0 6px; font-size: 17px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .fact-tag { font-size: 12px; background: #e7eef9; color: #173e73; border: 1px solid #b9cbe6; border-radius: 999px; padding: 2px 10px; }
+  .tail { font-size: 13px; font-weight: 400; color: #445; }
+  .tail-no { font-size: 15px; color: #b03a2e; font-weight: 700; }
+  .derive { font-size: 13px; color: #51617a; margin: 4px 0 8px; }
+  details.raw-box summary { cursor: pointer; font-size: 13px; color: #173e73; }
+  pre.raw { max-height: 260px; overflow: auto; background: #0f1b2d; color: #cfe3ff; padding: 10px;
+            border-radius: 8px; font-size: 12px; line-height: 1.4; white-space: pre-wrap; word-break: break-all; }
+  details.req-log summary { cursor: pointer; font-size: 14px; color: #173e73; font-weight: 600; }
+  ol#req-log { margin: 8px 0 0; padding-left: 20px; font-size: 13px; color: #33415c; }
+  ol#req-log li { padding: 2px 0; }
+  ol#req-log .bytes { color: #0b6b3a; font-weight: 600; }
+  .foot { margin-top: 18px; font-size: 14px; }
+  .loading { color: #8a6d3b; font-size: 14px; }
+</style>
+</head>
+<body>
+<main id="app">
+  <h1>寄递交还 · 寄递查看</h1>
+  <p class="sub">外地失主确认包裹运输状态的本地页面。承运数据为本地虚构样本，不接真实地址或付费接口。</p>
+
+  <nav class="bar" aria-label="选择寄递号">
+    <button type="button" id="a" class="parcel-btn" data-parcel="LF-014">LF-014</button>
+    <button type="button" id="b" class="parcel-btn" data-parcel="LF-027">LF-027</button>
+    <span class="sub" style="margin:0">每个寄递号绑定一件已获准寄出的普通物</span>
+  </nav>
+
+  <output id="status" aria-live="polite">运输中，等待本人签收</output>
+
+  <section id="live" aria-live="polite" aria-label="当前节点"></section>
+
+  <section id="binding" aria-label="寄递号与物件绑定"></section>
+
+  <div class="bar" aria-label="展开原始轨迹">
+    <button type="button" id="x" class="seg-btn" data-part="0">揽件轨迹（承运人取件）</button>
+    <button type="button" id="y" class="seg-btn" data-part="1">运输轨迹</button>
+  </div>
+
+  <p id="detail" aria-live="polite"></p>
+  <div id="segment-cards"></div>
+
+  <section>
+    <details class="req-log" open>
+      <summary>本页承运请求顺序与实际响应字节（浏览器实测）</summary>
+      <ol id="req-log"></ol>
+    </details>
+  </section>
+
+  <p class="foot"><a href="/">返回多站失物公告</a> · <a href="/clerk.html">柜台交接</a></p>
+</main>
+<script type="module" src="/tracking.js"></script>
+</body>
+</html>

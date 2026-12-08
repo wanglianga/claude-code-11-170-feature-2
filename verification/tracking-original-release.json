@@ -1,0 +1,162 @@
+{
+  "question": "170-2 寄递轨迹 · 旧发布版复现",
+  "ranAt": "2026-12-08T17:41:34.975Z",
+  "fixtureDir": "/tmp/fixture1702/dist",
+  "fixtureLab": "/tmp/fixture1702/lab.py",
+  "site": "http://127.0.0.1:33379",
+  "environment": {
+    "node": "v22.14.0",
+    "chromium": "159.0.8154.6",
+    "note": "Playwright 1.65.1 / HeadlessChromium 159, 全新上下文空缓存, lab.py no-store 延迟；fixture lab.py 不做 gzip，encoded=decoded=原始字节"
+  },
+  "choreography": "冷开默认 LF-014 读节点 -> 点 #x 打开 LF-014 揽件(400ms) -> 120ms 后点 #b 切 LF-027 -> 等待 -> 点 #x/#y 展开 LF-027 两段",
+  "coldLoad": {
+    "nodeStableMs": 100,
+    "liveAtStable": "LF-014 · 西站运输",
+    "liveAfterSettle": "LF-014 · 西站运输",
+    "carrierRequestOrderAtCold": [
+      "/LF-014.json",
+      "/LF-014-0.json",
+      "/LF-014-1.json"
+    ],
+    "carrierResponsesAtCold": [
+      {
+        "path": "/LF-014.json",
+        "status": 200,
+        "bodyBytes": 32
+      },
+      {
+        "path": "/LF-014-1.json",
+        "status": 200,
+        "bodyBytes": 42127
+      },
+      {
+        "path": "/LF-014-0.json",
+        "status": 200,
+        "bodyBytes": 42127
+      }
+    ],
+    "carrierBodyBytesAtCold": 84286,
+    "carrierBodyKiBAtCold": 82.31,
+    "carrierTimingAtCold": [
+      {
+        "path": "/LF-014.json",
+        "encodedBodySize": 32,
+        "decodedBodySize": 32
+      },
+      {
+        "path": "/LF-014-0.json",
+        "encodedBodySize": 42127,
+        "decodedBodySize": 42127
+      },
+      {
+        "path": "/LF-014-1.json",
+        "encodedBodySize": 42127,
+        "decodedBodySize": 42127
+      }
+    ]
+  },
+  "raceAndSwitch": {
+    "clickXToSwitchMs": 120,
+    "liveAfterSwitch": "LF-027 · 西站运输",
+    "detailAfterSwitch": "",
+    "lf027PickupDetail": "LF-027 · 南站揽件 · 7199",
+    "lf027TransportDetail": "LF-027 · 东站运输 · 7199",
+    "finalStatus": "运输中，等待本人签收"
+  },
+  "fullCarrierRequestOrder": [
+    "/LF-014.json",
+    "/LF-014-0.json",
+    "/LF-014-1.json",
+    "/LF-014-0.json",
+    "/LF-014.json",
+    "/LF-027-0.json",
+    "/LF-027-1.json",
+    "/LF-027-0.json",
+    "/LF-027-1.json"
+  ],
+  "fullRequestOrder": [
+    "/",
+    "/app.js",
+    "/LF-014.json",
+    "/LF-014-0.json",
+    "/LF-014-1.json",
+    "/LF-014-0.json",
+    "/LF-014.json",
+    "/LF-027-0.json",
+    "/LF-027-1.json",
+    "/LF-027-0.json",
+    "/LF-027-1.json"
+  ],
+  "endpointHitCounts": {
+    "/LF-014.json": 2,
+    "/LF-014-0.json": 2,
+    "/LF-014-1.json": 1,
+    "/LF-027-0.json": 2,
+    "/LF-027-1.json": 2
+  },
+  "allCarrierResourceTiming": [
+    {
+      "path": "/LF-014.json",
+      "encodedBodySize": 32,
+      "decodedBodySize": 32,
+      "startTime": 22.8
+    },
+    {
+      "path": "/LF-014-0.json",
+      "encodedBodySize": 42127,
+      "decodedBodySize": 42127,
+      "startTime": 90
+    },
+    {
+      "path": "/LF-014-1.json",
+      "encodedBodySize": 42127,
+      "decodedBodySize": 42127,
+      "startTime": 90.3
+    },
+    {
+      "path": "/LF-014-0.json",
+      "encodedBodySize": 42127,
+      "decodedBodySize": 42127,
+      "startTime": 850.6
+    },
+    {
+      "path": "/LF-014.json",
+      "encodedBodySize": 32,
+      "decodedBodySize": 32,
+      "startTime": 999.7
+    },
+    {
+      "path": "/LF-027-0.json",
+      "encodedBodySize": 42127,
+      "decodedBodySize": 42127,
+      "startTime": 1012.5
+    },
+    {
+      "path": "/LF-027-1.json",
+      "encodedBodySize": 42127,
+      "decodedBodySize": 42127,
+      "startTime": 1012.6
+    },
+    {
+      "path": "/LF-027-0.json",
+      "encodedBodySize": 42127,
+      "decodedBodySize": 42127,
+      "startTime": 1815.3
+    },
+    {
+      "path": "/LF-027-1.json",
+      "encodedBodySize": 42127,
+      "decodedBodySize": 42127,
+      "startTime": 1916
+    }
+  ],
+  "observedDefects": {
+    "eagerBothRawSegmentsOnNavigation": true,
+    "eagerDownloadBytesAtNodeStableExceed24KiB": true,
+    "selectingLf027WronglyFetchesLf014Summary": true,
+    "lf027ShowsLf014WestNodeCrossTalk": true,
+    "rawSegmentsReFetchedOnEveryExpandNoCache": true
+  },
+  "conclusion": "旧发布版在冷开读到 LF-014 当前节点时，select() 立即 read(id,0)+read(id,1) 把承运端两段各 42,127B 的原始轨迹全部下载（冷开承运响应合计 84286B ≈ 82.3 KiB，超过 24 KiB 闸门）；且 select 中 `parcel===\"LF-027\"?\"LF-014\":parcel` 使切换 LF-027 时仍请求 /LF-014.json，导致 LF-027 的当前节点被串成 LF-014 的「西站运输」（应为「东站运输」）；声明的 cache 从未使用，重复展开会重复下载。"
+}

@@ -1,0 +1,56 @@
+{
+  "service": "170-2 寄递查看 · 本地虚构承运样本",
+  "disclaimer": "全部为本地环回虚构样本，不接真实地址、不调用任何付费或外部接口。",
+  "carrier": {
+    "account": "LOCAL-CARRIER-ACCT-01",
+    "name": "环回本地承运（虚构）",
+    "note": "LF-014 与 LF-027 跨北站/南站使用同一个承运账号；但承运轨迹按寄递号严格隔离，接口路径、响应与缓存一律以寄递号为键，两包轨迹不得串用。"
+  },
+  "factKinds": [
+    { "key": "carrier_pickup", "label": "承运人取件" },
+    { "key": "transport", "label": "运输" },
+    { "key": "owner_receipt", "label": "本人收到" }
+  ],
+  "parcels": [
+    {
+      "trackingNo": "LF-014",
+      "item": {
+        "id": "LF-014",
+        "label": "Blue flask · 蓝色烧瓶",
+        "category": "普通物",
+        "publicNotice": "Blue flask · East/West service"
+      },
+      "originStation": "北站",
+      "approvedForMailing": true,
+      "approval": { "ref": "MAIL-APPROVE-LF-014", "status": "已获准寄出", "date": "2026-12-01" },
+      "mailState": "in_transit",
+      "receiptState": "waiting_owner_signature",
+      "statusText": "运输中，等待本人签收",
+      "summaryEndpoint": "/LF-014.json",
+      "segments": [
+        { "index": 0, "fact": "carrier_pickup", "factLabel": "承运人取件", "endpoint": "/LF-014-0.json" },
+        { "index": 1, "fact": "transport", "factLabel": "运输", "endpoint": "/LF-014-1.json" }
+      ]
+    },
+    {
+      "trackingNo": "LF-027",
+      "item": {
+        "id": "LF-027",
+        "label": "Green notebook · 绿色笔记本",
+        "category": "普通物",
+        "publicNotice": "Green notebook · South station service"
+      },
+      "originStation": "南站",
+      "approvedForMailing": true,
+      "approval": { "ref": "MAIL-APPROVE-LF-027", "status": "已获准寄出", "date": "2026-12-02" },
+      "mailState": "in_transit",
+      "receiptState": "waiting_owner_signature",
+      "statusText": "运输中，等待本人签收",
+      "summaryEndpoint": "/LF-027.json",
+      "segments": [
+        { "index": 0, "fact": "carrier_pickup", "factLabel": "承运人取件", "endpoint": "/LF-027-0.json" },
+        { "index": 1, "fact": "transport", "factLabel": "运输", "endpoint": "/LF-027-1.json" }
+      ]
+    }
+  ]
+}

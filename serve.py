@@ -29,6 +29,15 @@ GZIP_SUFFIXES = {".js", ".html", ".css", ".txt", ".json", ".svg", ".xml"}
 def hosting(root, host="127.0.0.1", port=0):
     root = Path(root).resolve()
     manifest = json.loads((root / "lab.json").read_text(encoding="utf-8"))
+    # 170-2 承运样本的延迟/头清单（carrier-lab.json 与题目 fixture 的 dist/lab.json 字节一致）。
+    # 与 170-1 柜台资产的 lab.json 合并：同一静态服务同时承载两套冻结资产与承运样本。
+    carrier_manifest_path = root / "carrier-lab.json"
+    if carrier_manifest_path.is_file():
+        carrier_manifest = json.loads(carrier_manifest_path.read_text(encoding="utf-8"))
+        for key in ("delay_ms", "headers"):
+            merged = dict(manifest.get(key, {}))
+            merged.update(carrier_manifest.get(key, {}))
+            manifest[key] = merged
 
     class Handler(SimpleHTTPRequestHandler):
         def __init__(self, *args):
